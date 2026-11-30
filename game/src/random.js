@@ -10,3 +10,13 @@ export function createRandom(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+/** A random value in [min, max). */
+export function range(random, min, max) {
+  return min + random() * (max - min);
+}
+
+/** Pick one of the array's entries. */
+export function pick(random, list) {
+  return list[Math.floor(random() * list.length)];
+}
